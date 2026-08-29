@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #dff4ff, #8ed8ff);
+}
+
+.pin-container {
+  width: 330px;
+  padding: 30px 25px;
+  text-align: center;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(50,130,180,.2);
+}
+
+.lock {
+  font-size: 45px;
+}
+
+h1 {
+  color: #248bc2;
+  margin: 8px 0;
+}
+
+p {
+  color: #6b9bb5;
+}
+
+#display {
+  margin: 25px 0;
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: #249bd3;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 55px;
+  border: none;
+  border-radius: 16px;
+  background: #e5f7ff;
+  color: #218bc2;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+#message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #248bc2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="pin-container">
+
+  <div class="lock">🔐</div>
+
+  <h1>Enter PIN</h1>
+
+  <p>Masukkan PIN 6 digit</p>
+
+  <div id="display">○ ○ ○ ○ ○ ○</div>
+
+  <div class="keypad">
+    <button data-number="1">1</button>
+    <button data-number="2">2</button>
+    <button data-number="3">3</button>
+
+    <button data-number="4">4</button>
+    <button data-number="5">5</button>
+    <button data-number="6">6</button>
+
+    <button data-number="7">7</button>
+    <button data-number="8">8</button>
+    <button data-number="9">9</button>
+
+    <button id="backspace">⌫</button>
+    <button data-number="0">0</button>
+    <button id="enter">✓</button>
+  </div>
+
+  <div id="message"></div>
+
+</div>
+
+<script>
+let pin = "";
+
+const display = document.getElementById("display");
+const message = document.getElementById("message");
+
+document.querySelectorAll("[data-number]").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    if (pin.length < 6) {
+      pin += button.dataset.number;
+      updateDisplay();
+    }
+
+  });
+
+});
+
+document.getElementById("backspace").addEventListener("click", function() {
+
+  pin = pin.slice(0, -1);
+  message.textContent = "";
+  updateDisplay();
+
+});
+
+document.getElementById("enter").addEventListener("click", function() {
+
+  if (pin === "020908") {
+
+    window.location.href = "https://happyy-birthday-kakk-lanang.my.canva.site/";
+
+  } else {
+
+    message.textContent = "PIN SALAH!";
+    pin = "";
+    updateDisplay();
+
+  }
+
+});
+
+function updateDisplay() {
+
+  let result = "";
+
+  for (let i = 0; i < 6; i++) {
+
+    if (i < pin.length) {
+      result += "● ";
+    } else {
+      result += "○ ";
+    }
+
+  }
+
+  display.textContent = result;
+
+}
+</script>
+
+</body>
+</html>
